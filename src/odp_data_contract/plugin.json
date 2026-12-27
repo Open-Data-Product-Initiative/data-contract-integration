@@ -1,0 +1,51 @@
+{
+  "id": "odp-data-contract",
+  "contract": "1.0",
+  "sdk_requirement": ">=1.0.0.dev1",
+  "root_command": "odp-data-contract",
+  "setup_command": [
+    "odp-data-contract",
+    "setup"
+  ],
+  "licensing": {
+    "kind": "open"
+  },
+  "capabilities": [
+    {
+      "id": "odp-data-contract.setup",
+      "description": "Report installed SDK discovery and available commands.",
+      "access": "open",
+      "interfaces": [
+        "cli",
+        "skill"
+      ]
+    },
+    {
+      "id": "odp-data-contract.lint",
+      "description": "Lint an ODCS contract with Data Contract CLI.",
+      "access": "open",
+      "interfaces": [
+        "cli",
+        "skill"
+      ]
+    },
+    {
+      "id": "odp-data-contract.export",
+      "description": "Export a contract in a selected schema format.",
+      "access": "open",
+      "interfaces": [
+        "cli",
+        "skill"
+      ]
+    },
+    {
+      "id": "odp-data-contract.wrap-contract",
+      "description": "Create a private ODPS draft from an ODCS contract.",
+      "access": "open",
+      "interfaces": [
+        "cli",
+        "skill"
+      ]
+    }
+  ]
+}

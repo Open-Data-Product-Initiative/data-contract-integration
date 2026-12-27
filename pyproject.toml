@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odp-data-contract"
+version = "0.1.0"
+description = "Data Contract CLI integration for the Open Data Products SDK"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = ["open-data-products>=1.0.0.dev1", "datacontract-cli>=1.3.1,<2"]
+
+[project.urls]
+Repository = "https://github.com/Open-Data-Product-Initiative/data-contract-integration"
+
+[project.scripts]
+odp-data-contract = "odp_data_contract.cli:main"
+
+[project.entry-points."open_data_products.plugins.v1"]
+odp-data-contract = "odp_data_contract:PLUGIN_DESCRIPTOR"
+
+[project.entry-points."open_data_products.cli.v1"]
+data-contract = "odp_data_contract.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+odp_data_contract = ["plugin.json"]
+
+[tool.setuptools.data-files]
+"share/open-data-products/odp-data-contract/skills/odp-data-contract-setup" = ["skills/odp-data-contract-setup/SKILL.md"]
+"share/open-data-products/odp-data-contract/skills/draft-product-from-contract" = ["skills/draft-product-from-contract/SKILL.md", "skills/draft-product-from-contract/RELEASE-HISTORY.md"]
+"share/open-data-products/odp-data-contract/skills/draft-product-from-contract/examples" = ["skills/draft-product-from-contract/examples/orders.yaml"]
+
+[tool.maysano.plugin-build]
+native-modules = ["odp_data_contract.cli"]
+skills-directory = "skills"
