@@ -47,7 +47,7 @@ For each required commercial plugin, check whether the user already has a valid 
 Use Python 3.12 and SDK 1.0. Check the installed plugin with `open-data-products data-contract setup --json`. If it is missing, install the free ODPI integration in the same environment:
 
 ```sh
-python -m pip install "https://github.com/Open-Data-Product-Initiative/data-contract-integration/archive/refs/tags/v0.1.0.tar.gz"
+python -m pip install "https://github.com/Open-Data-Product-Initiative/data-contract-integration/archive/refs/tags/v0.1.1.tar.gz"
 ```
 
 ## Steps

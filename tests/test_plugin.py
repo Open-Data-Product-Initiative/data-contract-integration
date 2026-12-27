@@ -71,3 +71,26 @@ def test_missing_input(tmp_path, operation, key):
     result = run("data-contract", operation, "missing.yaml", "--json", cwd=tmp_path)
     assert result.returncode != 0
     assert json.loads(result.stdout)[key] is False
+
+
+def test_packaged_skill_example(tmp_path):
+    import shlex
+
+    folder = sample().parent.parent
+    instructions = (folder / "SKILL.md").read_text().split("## Example\n", 1)[1]
+    for command in (
+        instructions.split("```sh\n", 1)[1].split("\n```", 1)[0].splitlines()
+    ):
+        executable, *args = shlex.split(command)
+        assert executable == "open-data-products"
+        result = run(
+            *(arg.replace("$SKILL_DIR", str(folder)) for arg in args), cwd=tmp_path
+        )
+        assert result.returncode == 0, result.stderr
+        assert json.loads(result.stdout)
+    assert (
+        yaml.safe_load((tmp_path / "orders-product.yaml").read_text())["product"][
+            "contract"
+        ]["default"]["spec"]["id"]
+        == "ORDERS-001"
+    )

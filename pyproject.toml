@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "odp-data-contract"
-version = "0.1.0"
+version = "0.1.1"
 description = "Data Contract CLI integration for the Open Data Products SDK"
 readme = "README.md"
 license = "Apache-2.0"
